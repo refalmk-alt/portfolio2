@@ -1,0 +1,1049 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>بورتفوليو | مقرر تقويم مصادر التعلم</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary:      #00529A;
+      --primary-dark: #003d75;
+      --primary-light:#e8f0f8;
+      --teal:         #00A8AB;
+      --teal-light:   #e0f5f5;
+      --accent:       #c9a832;
+      --accent-light: #fdf6e0;
+      --bg:           #f5f7fa;
+      --surface:      #ffffff;
+      --surface2:     #f0f4f8;
+      --border:       #d0dae8;
+      --text:         #1a2535;
+      --text-muted:   #5a6a80;
+      --text-faint:   #9aaabb;
+      --shadow-sm:    0 2px 8px rgba(0,82,154,0.08);
+      --shadow-md:    0 6px 24px rgba(0,82,154,0.13);
+      --shadow-lg:    0 16px 48px rgba(0,82,154,0.18);
+      --radius-sm:    8px;
+      --radius-md:    12px;
+      --radius-lg:    20px;
+      --radius-xl:    28px;
+      --transition:   all 0.3s cubic-bezier(0.4,0,0.2,1);
+      --font-body:    'Tajawal', sans-serif;
+      --font-display: 'Amiri', serif;
+    }
+    [data-theme="dark"] {
+      --primary:      #4a9fd4;
+      --primary-dark: #2a7ab8;
+      --primary-light:#0d1e30;
+      --teal:         #2ec4c7;
+      --teal-light:   #0d2828;
+      --accent:       #d4a832;
+      --accent-light: #2a2210;
+      --bg:           #0f1621;
+      --surface:      #161e2c;
+      --surface2:     #1a2333;
+      --border:       #243044;
+      --text:         #e8edf5;
+      --text-muted:   #8a9ab8;
+      --text-faint:   #4a5a70;
+      --shadow-sm:    0 2px 8px rgba(0,0,0,0.3);
+      --shadow-md:    0 6px 24px rgba(0,0,0,0.4);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; scroll-padding-top: 72px; -webkit-text-size-adjust: none; }
+    body {
+      font-family: var(--font-body);
+      background: var(--bg); color: var(--text);
+      line-height: 1.75; min-height: 100dvh;
+      transition: background 0.3s, color 0.3s;
+      -webkit-font-smoothing: antialiased;
+    }
+    img { display: block; max-width: 100%; }
+    button { cursor: pointer; font-family: inherit; border: none; background: none; }
+    a { text-decoration: none; }
+
+    /* ══ NAV ══ */
+    .nav {
+      position: fixed; top: 0; inset-inline: 0; z-index: 200;
+      height: 68px;
+      background: color-mix(in srgb, var(--surface) 94%, transparent);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+      display: flex; align-items: center;
+      padding-inline: clamp(1rem,4vw,2.5rem);
+      gap: 1rem; box-shadow: var(--shadow-sm);
+    }
+
+    .nav-logo-img-wrap {
+      background: #fff;
+      border-radius: 8px;
+      padding: 4px 8px;
+      display: flex; align-items: center;
+      border: 1px solid #e0e8f0;
+      height: 46px;
+      flex-shrink: 0;
+      order: -1;
+      cursor: pointer;
+    }
+    .nav-logo-img-wrap img {
+      height: 34px; width: auto;
+      object-fit: contain;
+    }
+
+    .nav-links {
+      display: flex; align-items: center; gap: 2px;
+      flex: 1; justify-content: flex-end;
+    }
+    .nav-link {
+      padding: 6px 12px; border-radius: 8px;
+      font-size: 0.82rem; font-weight: 500;
+      color: var(--text-muted); white-space: nowrap;
+      transition: var(--transition);
+    }
+    .nav-link:hover { color: var(--primary); background: var(--primary-light); }
+    .nav-link.active { color: var(--primary); background: var(--primary-light); font-weight: 700; }
+    .theme-btn {
+      width: 36px; height: 36px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--text-muted);
+      transition: var(--transition); flex-shrink: 0;
+    }
+    .theme-btn:hover { background: var(--surface2); color: var(--text); }
+    .menu-btn {
+      display: none; width: 36px; height: 36px; border-radius: 8px;
+      align-items: center; justify-content: center;
+      color: var(--text-muted);
+    }
+    .menu-btn:hover { background: var(--surface2); }
+
+    /* ══ MOBILE NAV ══ */
+    .mobile-nav {
+      display: none; position: fixed; top: 68px; inset-inline: 0; z-index: 199;
+      background: var(--surface); border-bottom: 1px solid var(--border);
+      padding: 1rem; flex-direction: column; gap: 4px;
+      box-shadow: var(--shadow-md);
+    }
+    .mobile-nav.open { display: flex; }
+    .mobile-nav .nav-link { font-size: 0.95rem; padding: 10px 14px; }
+
+    /* ══ PAGES ══ */
+    .page { display: none; }
+    .page.active { display: block; }
+
+    /* ══ HERO ══ */
+    .hero {
+      min-height: 100vh; padding-top: 68px;
+      background: linear-gradient(145deg, #001e40 0%, #00529A 45%, #007a8a 100%);
+      position: relative; overflow: hidden;
+      display: flex; align-items: center;
+    }
+    .hero::before {
+      content: ''; position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse 60% 50% at 10% 50%, rgba(0,168,171,0.15) 0%, transparent 70%),
+        radial-gradient(ellipse 40% 60% at 90% 20%, rgba(201,168,50,0.10) 0%, transparent 60%);
+    }
+    .hero-shapes { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+    .hero-shapes span { position: absolute; border-radius: 50%; background: rgba(255,255,255,0.04); }
+    .hero-shapes span:nth-child(1){ width:400px;height:400px;top:-100px;left:-100px; }
+    .hero-shapes span:nth-child(2){ width:300px;height:300px;bottom:-80px;right:-80px;background:rgba(0,168,171,0.08); }
+    .hero-shapes span:nth-child(3){ width:200px;height:200px;top:40%;right:20%;background:rgba(201,168,50,0.06); }
+    .hero-inner {
+      position: relative; z-index: 1;
+      max-width: 1100px; margin-inline: auto;
+      padding: 4rem clamp(1rem,4vw,2.5rem);
+      display: grid; grid-template-columns: 1fr 300px;
+      gap: 3rem; align-items: center; width: 100%;
+    }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: rgba(201,168,50,0.18); border: 1px solid rgba(201,168,50,0.35);
+      color: #f0d060; padding: 5px 14px; border-radius: 30px;
+      font-size: 0.78rem; font-weight: 600; margin-bottom: 1rem;
+    }
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(2rem,4.5vw,3.4rem);
+      font-weight: 700; color: #fff; line-height: 1.3; margin-bottom: 1.5rem;
+    }
+    .hero-title small {
+      color: #60d0d8; display: block;
+      font-size: 0.48em; font-family: var(--font-body);
+      font-weight: 400; margin-bottom: 6px;
+    }
+    .hero-cards-row { display: flex; flex-direction: column; gap: 10px; }
+    .hero-info-card {
+      display: inline-flex; align-items: center; gap: 12px;
+      padding: 11px 18px; border-radius: 12px; width: fit-content;
+    }
+    .hero-info-card.researcher { background: rgba(0,168,171,0.18); border: 1px solid rgba(0,168,171,0.35); }
+    .hero-info-card.supervisor  { background: rgba(255,255,255,0.1);  border: 1px solid rgba(255,255,255,0.2); }
+    .hcard-icon {
+      width: 40px; height: 40px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem; flex-shrink: 0;
+    }
+    .hero-info-card.researcher .hcard-icon { background: rgba(0,168,171,0.3); }
+    .hero-info-card.supervisor  .hcard-icon { background: rgba(201,168,50,0.25); }
+    .hcard-label { font-size: 0.68rem; color: rgba(255,255,255,0.6); margin-bottom: 2px; }
+    .hcard-name  { font-size: 0.92rem; font-weight: 700; color: #fff; }
+
+    .hero-logo-card {
+      background: #ffffff; border-radius: 20px;
+      padding: 2rem 1.5rem;
+      display: flex; flex-direction: column; align-items: center; gap: 1rem;
+      box-shadow: 0 8px 40px rgba(0,0,0,0.22);
+    }
+    .hero-logo-card img { width: 220px; height: 110px; object-fit: contain; display: block; }
+    .hero-logo-card .logo-label {
+      font-size: 0.75rem; color: #5a6a80;
+      text-align: center; font-weight: 500; line-height: 1.5;
+    }
+
+    /* ══ SHARED ══ */
+    .section { padding-block: clamp(3rem,8vw,5rem); }
+    .section-alt { background: var(--surface2); }
+    .container { max-width: 1000px; margin-inline: auto; padding-inline: clamp(1rem,4vw,2rem); }
+    .section-eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 0.75rem; font-weight: 700; letter-spacing: 0.08em;
+      text-transform: uppercase; color: var(--teal); margin-bottom: 0.6rem;
+    }
+    .section-eyebrow::before { content:''; width:20px; height:2px; background:var(--teal); border-radius:2px; }
+    .section-title { font-size: clamp(1.4rem,3vw,2rem); font-weight: 800; color: var(--text); margin-bottom: 2rem; }
+
+    /* ══ RESEARCHER ══ */
+    .researcher-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius-xl); padding: clamp(1.5rem,4vw,2.5rem);
+      display: grid; grid-template-columns: auto 1fr;
+      gap: 2rem; align-items: start; box-shadow: var(--shadow-sm);
+    }
+    .researcher-avatar {
+      width: 140px; height: 140px; border-radius: var(--radius-lg);
+      background: linear-gradient(135deg, var(--primary-light), var(--teal-light));
+      border: 3px solid var(--border);
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .researcher-name { font-size: clamp(1.2rem,2.5vw,1.6rem); font-weight: 800; color: var(--text); margin-bottom: 6px; }
+    .researcher-badge {
+      display: inline-block; background: var(--primary-light); color: var(--primary);
+      border-radius: 20px; padding: 3px 12px; font-size: 0.78rem; font-weight: 600; margin-bottom: 1rem;
+    }
+    .researcher-bio { color: var(--text-muted); font-size: 0.95rem; line-height: 1.85; }
+    .researcher-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 1rem; }
+    .rtag { padding: 4px 12px; border-radius: 20px; border: 1px solid var(--border); font-size: 0.75rem; color: var(--text-muted); }
+
+    /* ══ OVERVIEW ══ */
+    .overview-grid { display: grid; grid-template-columns: 1fr; gap: 1.25rem; margin-top: 2rem; }
+    .overview-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius-lg); padding: 1.75rem;
+      box-shadow: var(--shadow-sm); transition: var(--transition);
+      position: relative; overflow: hidden;
+    }
+    .overview-card::before {
+      content:''; position: absolute; top:0; inset-inline:0; height:3px;
+      background: linear-gradient(90deg, var(--primary), var(--teal));
+    }
+    .overview-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
+    .ov-icon {
+      width:48px; height:48px; border-radius:12px;
+      background: var(--primary-light); display: flex;
+      align-items: center; justify-content: center; color: var(--primary); margin-bottom: 1rem;
+    }
+    .overview-card h3 { font-size: 1rem; font-weight: 700; color: var(--text); margin-bottom: 0.5rem; }
+    .overview-card p  { font-size: 0.88rem; color: var(--text-muted); line-height: 1.75; }
+    .goals-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 0.75rem; margin-top: 1rem; }
+    .goal-item {
+      display: flex; align-items: flex-start; gap: 10px;
+      padding: 0.9rem; background: var(--surface2);
+      border-radius: var(--radius-sm); border: 1px solid var(--border); transition: var(--transition);
+    }
+    .goal-item:hover { border-color: var(--teal); background: var(--teal-light); }
+    .goal-num {
+      min-width: 28px; height: 28px; border-radius: 50%;
+      background: var(--primary); color: #fff;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.75rem; font-weight: 700; flex-shrink: 0;
+    }
+    .goal-item p { font-size: 0.82rem; color: var(--text-muted); line-height: 1.6; }
+
+    /* ══ BENEFITS ══ */
+    .benefits-box {
+      background: linear-gradient(135deg, var(--primary), var(--teal));
+      border-radius: var(--radius-xl); padding: 2.5rem; color: #fff;
+      position: relative; overflow: hidden;
+    }
+    .benefits-box::before {
+      content:''; position:absolute; width:300px; height:300px; border-radius:50%;
+      background: rgba(255,255,255,0.05); top:-100px; left:-100px;
+    }
+    .benefits-box h3 { font-size: 1.3rem; font-weight: 800; margin-bottom: 1rem; position: relative; }
+    .benefits-box p  { font-size: 0.95rem; line-height: 1.9; opacity: 0.92; position: relative; max-width: 700px; }
+
+    /* ══ PAGE HERO ══ */
+    .page-hero {
+      background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 60%, var(--teal) 100%);
+      padding: calc(68px + 3rem) clamp(1rem,4vw,2rem) 3rem;
+      position: relative; overflow: hidden;
+    }
+    .page-hero::before {
+      content:''; position:absolute; inset:0;
+      background: url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Cpath d='M20 20h20v20H20zM0 0h20v20H0z'/%3E%3C/g%3E%3C/svg%3E");
+    }
+    .page-hero-inner { max-width: 1000px; margin-inline: auto; position: relative; z-index: 1; }
+    .page-hero-badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.2);
+      color: rgba(255,255,255,0.9); padding: 4px 12px; border-radius: 20px;
+      font-size: 0.75rem; font-weight: 600; margin-bottom: 0.75rem;
+    }
+    .page-hero h1 { font-size: clamp(1.5rem,3vw,2.2rem); color: #fff; font-weight: 800; margin-bottom: 0.4rem; }
+    .page-hero p  { color: rgba(255,255,255,0.75); font-size: 0.92rem; }
+
+    /* ══ CATEGORY ══ */
+    .category-header {
+      display: flex; align-items: center; gap: 10px;
+      padding-bottom: 0.75rem; border-bottom: 2px solid var(--primary-light);
+      margin-bottom: 1.25rem; margin-top: 2.5rem;
+    }
+    .category-header:first-child { margin-top: 0; }
+    .cat-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+    .category-header h2 { font-size: 1rem; font-weight: 700; color: var(--text); }
+    .cat-count {
+      margin-inline-start: auto; font-size: 0.72rem; color: var(--text-muted);
+      background: var(--surface2); padding: 2px 10px; border-radius: 12px; font-weight: 500;
+    }
+
+    /* ══ TASK CARD ══ */
+    .task-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius-lg); padding: 1.5rem;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 1rem; box-shadow: var(--shadow-sm); transition: var(--transition); margin-bottom: 1rem;
+    }
+    .task-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); border-color: var(--primary); }
+    .task-card-left { display: flex; align-items: center; gap: 1rem; flex: 1; min-width: 0; }
+    .task-icon { width:48px; height:48px; border-radius:12px; display:flex; align-items:center; justify-content:center; font-size:1.3rem; flex-shrink:0; }
+    .task-card h3 { font-size: 0.95rem; font-weight: 700; color: var(--text); margin-bottom: 3px; }
+    .task-card p  { font-size: 0.82rem; color: var(--text-muted); }
+    .badge { display:inline-flex; align-items:center; gap:4px; padding:2px 8px; border-radius:6px; font-size:0.7rem; font-weight:600; margin-bottom:4px; }
+    .badge-hw   { background:#e8f0fc; color:#1a5ab8; }
+    .badge-task { background:#fef3e0; color:#a05c00; }
+    .badge-pres { background:#e8faf0; color:#1a7040; }
+    [data-theme="dark"] .badge-hw   { background:#0d1e38; color:#7aafec; }
+    [data-theme="dark"] .badge-task { background:#2a1c08; color:#eaa040; }
+    [data-theme="dark"] .badge-pres { background:#0d2818; color:#5adf90; }
+    .task-links { display:flex; flex-direction:column; gap:6px; flex-shrink:0; }
+    .task-link {
+      display:inline-flex; align-items:center; gap:6px;
+      padding:7px 14px; border-radius:8px;
+      border:1px solid var(--border); font-size:0.78rem; font-weight:600;
+      color:var(--primary); background:var(--primary-light);
+      transition:var(--transition); white-space:nowrap;
+    }
+    .task-link:hover { background:var(--primary); color:#fff; box-shadow:0 4px 12px rgba(0,82,154,0.25); }
+    .task-link svg { width:13px; height:13px; flex-shrink:0; }
+    .task-card-wide { flex-direction:column; align-items:flex-start; }
+    .task-card-wide .task-card-left { width:100%; }
+    .task-card-wide .task-links { flex-direction:row; flex-wrap:wrap; width:100%; padding-top:0.75rem; border-top:1px solid var(--border); }
+
+    /* ══ PEER REVIEW ══ */
+    .peer-intro {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius-xl); padding: 2rem;
+      margin-bottom: 2rem; box-shadow: var(--shadow-sm);
+    }
+    .peer-intro h3 { font-size: 1.1rem; font-weight: 800; color: var(--text); margin-bottom: 0.5rem; }
+    .peer-intro p  { font-size: 0.88rem; color: var(--text-muted); line-height: 1.8; }
+    .peer-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 1.25rem;
+    }
+    .peer-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius-lg); overflow: hidden;
+      box-shadow: var(--shadow-sm); transition: var(--transition);
+    }
+    .peer-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
+    .peer-card-head {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      padding: 1rem 1.25rem;
+      display: flex; align-items: center; gap: 10px;
+    }
+    .peer-avatar {
+      width: 40px; height: 40px; border-radius: 50%;
+      background: rgba(255,255,255,0.2);
+      border: 2px solid rgba(255,255,255,0.4);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1rem; flex-shrink: 0; color: #fff;
+    }
+    .peer-card-name  { font-size: 0.92rem; font-weight: 700; color: #fff; }
+    .peer-card-topic { font-size: 0.72rem; color: rgba(255,255,255,0.75); margin-top: 2px; }
+    .peer-card-body  { padding: 1.1rem 1.25rem; }
+    .pros-label {
+      display: flex; align-items: center; gap: 6px;
+      font-size: 0.78rem; font-weight: 700; color: #1a7040;
+      margin-bottom: 0.5rem;
+    }
+    .pros-label::before {
+      content: ''; width: 10px; height: 10px; border-radius: 50%;
+      background: #1a7040; flex-shrink: 0;
+    }
+    .pros-list { list-style: none; }
+    .pros-list li {
+      display: flex; align-items: flex-start; gap: 7px;
+      font-size: 0.82rem; color: var(--text-muted);
+      padding: 5px 0; border-bottom: 1px dashed var(--border);
+      line-height: 1.5;
+    }
+    .pros-list li:last-child { border-bottom: none; }
+    .pros-list li::before {
+      content: '✓'; color: #1a7040; font-weight: 800;
+      font-size: 0.85rem; flex-shrink: 0; margin-top: 1px;
+    }
+    [data-theme="dark"] .pros-label { color: #5adf90; }
+    [data-theme="dark"] .pros-list li::before { color: #5adf90; }
+    [data-theme="dark"] .pros-label::before { background: #5adf90; }
+
+    /* ══ EMPTY STATE ══ */
+    .empty-state {
+      text-align:center; padding:4rem 2rem;
+      border:2px dashed var(--border); border-radius:var(--radius-lg);
+      background:var(--surface);
+    }
+    .empty-state-icon { font-size:3.5rem; margin-bottom:1rem; }
+    .empty-state h3 { font-size:1.1rem; font-weight:700; color:var(--text); margin-bottom:0.4rem; }
+    .empty-state p  { font-size:0.88rem; color:var(--text-muted); }
+
+    /* ══ FOOTER ══ */
+    .footer { background:var(--surface); border-top:1px solid var(--border); padding:2.5rem clamp(1rem,4vw,2rem); }
+    .footer-inner { max-width:1000px; margin-inline:auto; display:flex; align-items:center; justify-content:space-between; gap:1rem; }
+    .footer-logo-wrap {
+      background: #fff; border-radius: 10px;
+      padding: 6px 14px; border: 1px solid #e0e8f0;
+      display: flex; align-items: center;
+    }
+    .footer-logo-wrap img { height: 38px; width: auto; object-fit: contain; }
+    .footer-text { font-size:0.78rem; color:var(--text-muted); line-height:1.7; }
+    .footer-copy { font-size:0.72rem; color:var(--text-faint); margin-top:4px; }
+
+    /* ══ ANIMATIONS ══ */
+    .fade-up { opacity:0; transform:translateY(20px); transition:opacity 0.55s ease,transform 0.55s ease; }
+    .fade-up.in { opacity:1; transform:translateY(0); }
+
+    /* ══ RESPONSIVE ══ */
+    @media (max-width:800px) {
+      .nav-links { display:none; }
+      .menu-btn  { display:flex; }
+      .hero-inner { grid-template-columns:1fr; text-align:center; }
+      .hero-logo-card { order:-1; margin-inline:auto; max-width:260px; }
+      .hero-cards-row { align-items:center; }
+      .researcher-card { grid-template-columns:1fr; text-align:center; }
+      .researcher-avatar { margin-inline:auto; }
+      .researcher-tags { justify-content:center; }
+      .goals-grid { grid-template-columns:repeat(2,1fr); }
+      .task-card { flex-direction:column; align-items:flex-start; }
+      .task-card .task-links { flex-direction:row; flex-wrap:wrap; }
+      .peer-cards-grid { grid-template-columns:1fr; }
+      .footer-inner { flex-direction:column; text-align:center; }
+    }
+    @media (max-width:500px) {
+      .goals-grid { grid-template-columns:1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ════════════ NAV ════════════ -->
+<nav class="nav">
+  <div class="nav-logo-img-wrap" onclick="showPage('home')" title="الرئيسية">
+    <img src="https://iconape.com/wp-content/png_logo_vector/qassim-university-logo.png"
+         alt="شعار جامعة القصيم"
+         onerror="this.parentElement.innerHTML='<span style=\'font-weight:800;color:#00529A;font-size:0.9rem\'>QU</span>'">
+  </div>
+
+  <div class="nav-links" id="navLinks">
+    <a class="nav-link active" id="nl-home"  href="#" onclick="showPage('home');  return false;">الرئيسية</a>
+    <a class="nav-link"        id="nl-tasks" href="#" onclick="showPage('tasks'); return false;">التكاليف</a>
+    <a class="nav-link"        id="nl-pres"  href="#" onclick="showPage('pres');  return false;">العروض</a>
+    <a class="nav-link"        id="nl-peer"  href="#" onclick="showPage('peer');  return false;">تقويم الأقران</a>
+    <a class="nav-link"        id="nl-final" href="#" onclick="showPage('final'); return false;">المشروع النهائي</a>
+  </div>
+
+  <button class="theme-btn" id="themeBtn" aria-label="تبديل المظهر">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+  </button>
+  <button class="menu-btn" id="menuBtn" aria-label="القائمة">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+  </button>
+</nav>
+
+<div class="mobile-nav" id="mobileNav">
+  <a class="nav-link" href="#" onclick="showPage('home');  closeMobile(); return false;">🏠 الرئيسية</a>
+  <a class="nav-link" href="#" onclick="showPage('tasks'); closeMobile(); return false;">📝 التكاليف</a>
+  <a class="nav-link" href="#" onclick="showPage('pres');  closeMobile(); return false;">🎯 العروض التقديمية</a>
+  <a class="nav-link" href="#" onclick="showPage('peer');  closeMobile(); return false;">👥 تقويم الأقران</a>
+  <a class="nav-link" href="#" onclick="showPage('final'); closeMobile(); return false;">🏆 المشروع النهائي</a>
+</div>
+
+
+<!-- ════════════════════ PAGE 1 — HOME ════════════════════ -->
+<main id="page-home" class="page active">
+  <section class="hero">
+    <div class="hero-shapes"><span></span><span></span><span></span></div>
+    <div class="hero-inner">
+      <div class="hero-content">
+        <div class="hero-badge">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          بورتفوليو أكاديمي · كلية التربية
+        </div>
+        <h1 class="hero-title"><small>مقرر</small>تقويم مصادر التعلم</h1>
+        <div class="hero-cards-row">
+          <div class="hero-info-card researcher">
+            <div class="hcard-icon">👩‍🎓</div>
+            <div>
+              <div class="hcard-label">إعداد الباحثة</div>
+              <div class="hcard-name">رفال محمد الخضر</div>
+            </div>
+          </div>
+          <div class="hero-info-card supervisor">
+            <div class="hcard-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#f0d060" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+            </div>
+            <div>
+              <div class="hcard-label">إشراف الأستاذة الدكتورة</div>
+              <div class="hcard-name">أ.د فوزية عبدالله المدهوني</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-logo-card">
+        <img src="https://iconape.com/wp-content/png_logo_vector/qassim-university-logo.png"
+             alt="شعار جامعة القصيم"
+             onerror="this.style.display='none'">
+        <div class="logo-label">Qassim University · جامعة القصيم</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESEARCHER -->
+  <section class="section">
+    <div class="container">
+      <div class="section-eyebrow">الباحثة</div>
+      <h2 class="section-title">نبذة عن الباحثة</h2>
+      <div class="researcher-card fade-up">
+        <div class="researcher-avatar">
+          <svg width="72" height="72" viewBox="0 0 80 80" fill="none">
+            <circle cx="40" cy="28" r="16" fill="#00529A" opacity="0.25"/>
+            <circle cx="40" cy="28" r="11" fill="#00529A" opacity="0.45"/>
+            <ellipse cx="40" cy="66" rx="26" ry="14" fill="#00A8AB" opacity="0.2"/>
+            <ellipse cx="40" cy="64" rx="20" ry="10" fill="#00529A" opacity="0.3"/>
+          </svg>
+        </div>
+        <div>
+          <div class="researcher-name">رفال محمد الخضر</div>
+          <div class="researcher-badge">باحثة دكتوراه · تقنيات التعليم</div>
+          <p class="researcher-bio">حاصلة على درجة البكالوريوس في تخصص رياض الأطفال، ثم واصلت مسيرتها الأكاديمية بالحصول على درجة الماجستير في تقنيات التعليم. تواصل حالياً دراستها في مرحلة الدكتوراه بتخصص تقنيات التعليم بجامعة القصيم، وتسعى إلى توظيف أحدث التقنيات الرقمية في تطوير البيئات التعليمية وتحسين جودة مصادر التعلم.</p>
+          <div class="researcher-tags">
+            <span class="rtag">🎓 بكالوريوس رياض أطفال</span>
+            <span class="rtag">📚 ماجستير تقنيات تعليم</span>
+            <span class="rtag">🔬 دكتوراه تقنيات تعليم</span>
+            <span class="rtag">جامعة القصيم</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- OVERVIEW -->
+  <section class="section section-alt">
+    <div class="container">
+      <div class="section-eyebrow">المقرر</div>
+      <h2 class="section-title">نظرة عامة على المقرر</h2>
+      <div class="overview-grid">
+        <div class="overview-card fade-up">
+          <div class="ov-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></div>
+          <h3>عن المقرر</h3>
+          <p>يهدف المقرر إلى تطوير مهارات تقويم المصادر التعليمية وتحليل كفاءتها في البيئات الأكاديمية، من خلال دراسة نماذج التقويم الحديثة وآليات ضمان جودة المحتوى التعليمي الرقمي والمطبوع.</p>
+        </div>
+        <div class="overview-card fade-up">
+          <div class="ov-icon" style="background:var(--accent-light);color:var(--accent)"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div>
+          <h3>أهداف المقرر</h3>
+          <p style="margin-bottom:0.75rem">بعد الانتهاء من دراسة المقرر ستكونين قادرة على:</p>
+          <div class="goals-grid">
+            <div class="goal-item"><span class="goal-num">١</span><p>التعرف على المفاهيم الأساسية المرتبطة بتقويم مصادر التعلم.</p></div>
+            <div class="goal-item"><span class="goal-num">٢</span><p>التعرف على مجالات التقويم ومداخله في تقنيات التعليم.</p></div>
+            <div class="goal-item"><span class="goal-num">٣</span><p>تحديد أنماط المصادر والمواد التعليمية.</p></div>
+            <div class="goal-item"><span class="goal-num">٤</span><p>تحليل المهام وتحديد الاحتياجات.</p></div>
+            <div class="goal-item"><span class="goal-num">٥</span><p>التعرف على معايير وأسس التقويم لمصادر التعليم والتعلم.</p></div>
+            <div class="goal-item"><span class="goal-num">٦</span><p>التعرف على إجراءات ونماذج التقويم في تقنيات التعليم.</p></div>
+            <div class="goal-item"><span class="goal-num">٧</span><p>إجراء دراسة نقدية لتجارب المصادر والمواد التعليمية السابقة.</p></div>
+            <div class="goal-item"><span class="goal-num">٨</span><p>اقتراح خطة لتقويم أحد المصادر والمواد أو المشاريع في تقنيات التعليم.</p></div>
+            <div class="goal-item"><span class="goal-num">٩</span><p>تقويم مصدر تعليمي في ضوء أحد نماذج التقويم.</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BENEFITS -->
+  <section class="section">
+    <div class="container">
+      <div class="section-eyebrow">الخلاصة</div>
+      <h2 class="section-title">ماذا استفدت من المقرر؟</h2>
+      <div class="benefits-box fade-up">
+        <h3>💡 الفائدة المكتسبة</h3>
+        <p>أسهم هذا المقرر في تنمية قدرتي على التحليل النقدي لمصادر التعلم الرقمية والمطبوعة وتطبيق معايير التقويم العلمي عليها بصورة منهجية ودقيقة. كما أكسبني مهارات عملية في اختيار الأدوات التعليمية الملائمة وتوظيف الموارد المفتوحة بفاعلية في البيئة الأكاديمية.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+
+<!-- ════════════════════ PAGE 2 — TASKS ════════════════════ -->
+<main id="page-tasks" class="page">
+  <section class="page-hero">
+    <div class="page-hero-inner">
+      <div class="page-hero-badge">📝 الصفحة الثانية</div>
+      <h1>التكاليف والواجبات</h1>
+      <p>جميع الواجبات والتكاليف الأكاديمية لمقرر تقويم مصادر التعلم</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container">
+
+      <!-- ══ الواجبات ══ -->
+      <div class="category-header">
+        <span class="cat-dot" style="background:#1a5ab8"></span>
+        <h2>الواجبات</h2><span class="cat-count">٥ واجبات</span>
+      </div>
+
+      <!-- واجب 1 -->
+      <div class="task-card fade-up">
+        <div class="task-card-left">
+          <div class="task-icon" style="background:#e8f0fc">📄</div>
+          <div><div class="badge badge-hw">📝 واجب</div><h3>الواجب الأول</h3><p>الواجب الأول في مقرر تقويم مصادر التعلم</p></div>
+        </div>
+        <div class="task-links">
+          <a href="https://drive.google.com/file/d/10UDj77Ncqc3GjjSMHDAL_SvZdmK2KEd0/view?usp=share_link" target="_blank" class="task-link">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>فتح الملف
+          </a>
+        </div>
+      </div>
+
+      <!-- واجب 2 -->
+      <div class="task-card fade-up">
+        <div class="task-card-left">
+          <div class="task-icon" style="background:#e8f0fc">📄</div>
+          <div><div class="badge badge-hw">📝 واجب</div><h3>الواجب الثاني</h3><p>الواجب الثاني في مقرر تقويم مصادر التعلم</p></div>
+        </div>
+        <div class="task-links">
+          <a href="https://drive.google.com/file/d/1Dge2Qp2Ue2QYG3Sm4vobBs4Lo2O1Umaz/view?usp=share_link" target="_blank" class="task-link">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>فتح الملف
+          </a>
+        </div>
+      </div>
+
+      <!-- واجب 3 -->
+      <div class="task-card fade-up">
+        <div class="task-card-left">
+          <div class="task-icon" style="background:#e8f0fc">📄</div>
+          <div><div class="badge badge-hw">📝 واجب</div><h3>الواجب الثالث</h3><p>الواجب الثالث في مقرر تقويم مصادر التعلم</p></div>
+        </div>
+        <div class="task-links">
+          <a href="https://drive.google.com/file/d/1yCir2lNxb-VOHAt0BLvmavHsQ6bSkNIf/view?usp=share_link" target="_blank" class="task-link">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>فتح الملف
+          </a>
+        </div>
+      </div>
+
+      <!-- ✅ واجب 4 — جديد -->
+      <div class="task-card fade-up">
+        <div class="task-card-left">
+          <div class="task-icon" style="background:#e8f0fc">📄</div>
+          <div><div class="badge badge-hw">📝 واجب</div><h3>الواجب الرابع</h3><p>الواجب الرابع في مقرر تقويم مصادر التعلم</p></div>
+        </div>
+        <div class="task-links">
+          <a href="https://drive.google.com/file/d/1XXa9O0b5TIN7UnfGIOBaptjAY_gt3bBj/view?usp=sharing" target="_blank" class="task-link">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>فتح الملف
+          </a>
+        </div>
+      </div>
+
+      <!-- ✅ واجب 5 — جديد -->
+      <div class="task-card fade-up">
+        <div class="task-card-left">
+          <div class="task-icon" style="background:#e8f0fc">📄</div>
+          <div><div class="badge badge-hw">📝 واجب</div><h3>الواجب الخامس</h3><p>الواجب الخامس في مقرر تقويم مصادر التعلم</p></div>
+        </div>
+        <div class="task-links">
+          <a href="https://drive.google.com/file/d/1KH41BPO3jods28RIHkxZeedVqMq3PrnI/view?usp=sharing" target="_blank" class="task-link">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>فتح الملف
+          </a>
+        </div>
+      </div>
+
+      <!-- ══ ترجمة فصل من كتاب ══ -->
+      <div class="category-header">
+        <span class="cat-dot" style="background:#a05c00"></span>
+        <h2>ترجمة فصل من كتاب</h2>
+      </div>
+
+      <!-- ✅ بطاقة موسّعة مع 3 روابط -->
+      <div class="task-card task-card-wide fade-up">
+        <div class="task-card-left">
+          <div class="task-icon" style="background:#fef3e0">📖</div>
+          <div>
+            <div class="badge badge-task">📖 تكليف</div>
+            <h3>ترجمة فصل من كتاب متخصص</h3>
+            <p>ترجمة فصل أكاديمي متخصص في مجال مصادر التعلم مع العرض التقديمي المصاحب</p>
+          </div>
+        </div>
+        <div class="task-links">
+          <a href="https://drive.google.com/file/d/1upeSx5UCLq8w8oY1ITEw74Rba8MmbtVl/view?usp=share_link" target="_blank" class="task-link">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>العرض التقديمي
+          </a>
+          <a href="https://drive.google.com/file/d/1ngui48PQUH57m3973e0mC4HDWsam52g4/view?usp=share_link" target="_blank" class="task-link">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>ملف الترجمة
+          </a>
+          <!-- ✅ رابط فصل الكتاب — جديد -->
+          <a href="https://drive.google.com/file/d/1LHy4YYlZAYlBy26cQJjCjV0dHlEfnKOO/view?usp=sharing" target="_blank" class="task-link">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>فصل من كتاب
+          </a>
+        </div>
+      </div>
+
+      <!-- ══ بحث الموارد التعليمية المفتوحة ══ -->
+      <div class="category-header">
+        <span class="cat-dot" style="background:#1a7040"></span>
+        <h2>بحث الموارد التعليمية المفتوحة</h2>
+      </div>
+      <div class="task-card fade-up">
+        <div class="task-card-left">
+          <div class="task-icon" style="background:#e8faf0">🔍</div>
+          <div><div class="badge badge-pres">🔍 بحث</div><h3>بحث الموارد التعليمية المفتوحة OER</h3><p>بحث تحليلي في الموارد التعليمية المفتوحة وتقييمها في البيئات الأكاديمية</p></div>
+        </div>
+        <div class="task-links">
+          <a href="https://drive.google.com/file/d/1P1BLGXDr8XQCh-q7SBxWmaq3OcEiuLQu/view?usp=share_link" target="_blank" class="task-link">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>فتح البحث
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+</main>
+
+
+<!-- ════════════════════ PAGE 3 — PRES ════════════════════ -->
+<main id="page-pres" class="page">
+  <section class="page-hero">
+    <div class="page-hero-inner">
+      <div class="page-hero-badge">🎯 الصفحة الثالثة</div>
+      <h1>العروض التقديمية</h1>
+      <p>العروض التقديمية المقدَّمة ضمن متطلبات المقرر</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container">
+      <div class="category-header">
+        <span class="cat-dot" style="background:#1a7040"></span>
+        <h2>العروض التقديمية</h2><span class="cat-count">١ عرض</span>
+      </div>
+      <div class="task-card fade-up">
+        <div class="task-card-left">
+          <div class="task-icon" style="background:#e8faf0">🎯</div>
+          <div><div class="badge badge-pres">🎯 عرض تقديمي</div><h3>العرض التقديمي للمقرر</h3><p>عرض تقديمي شامل يتناول محاور مقرر تقويم مصادر التعلم</p></div>
+        </div>
+        <div class="task-links">
+          <a href="https://docs.google.com/presentation/d/1oM6nbOppeMD7wj7tmI7ua_0sXcJLu-oX/edit?usp=share_link&ouid=105516480087684892359&rtpof=true&sd=true" target="_blank" class="task-link">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>فتح العرض
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+
+<!-- ════════════════════ PAGE 4 — PEER ════════════════════ -->
+<main id="page-peer" class="page">
+  <section class="page-hero">
+    <div class="page-hero-inner">
+      <div class="page-hero-badge">👥 الصفحة الرابعة</div>
+      <h1>تقويم الأقران</h1>
+      <p>إيجابيات عروض الزميلات في مقرر تقويم مصادر التعلم</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container">
+      <div class="peer-intro fade-up">
+        <h3>📋 منهجية التقويم</h3>
+        <p>تم الاستماع إلى عروض الزميلات ورصد أبرز الإيجابيات التي تميّز بها كل عرض، بهدف تعزيز التغذية الراجعة البنّاءة وإبراز مواطن التميّز في الأداء الأكاديمي.</p>
+      </div>
+      <div class="category-header">
+        <span class="cat-dot" style="background:var(--primary)"></span>
+        <h2>تقييم عروض الزميلات</h2>
+        <span class="cat-count">٨ زميلات</span>
+      </div>
+      <div class="peer-cards-grid">
+
+        <div class="peer-card fade-up">
+          <div class="peer-card-head">
+            <div class="peer-avatar">👩‍🎓</div>
+            <div>
+              <div class="peer-card-name">جميلة الحربي</div>
+              <div class="peer-card-topic">الأسس النظرية لعمليات تقويم مصادر التعلم</div>
+            </div>
+          </div>
+          <div class="peer-card-body">
+            <div class="pros-label">الإيجابيات</div>
+            <ul class="pros-list">
+              <li>تسلسل منطقي في تقديم المحتوى</li>
+              <li>وضوح الأفكار وسهولة فهمها</li>
+              <li>نبرة صوت واضحة ومسموعة</li>
+              <li>إلمام جيد بالموضوع المقدَّم</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="peer-card fade-up">
+          <div class="peer-card-head" style="background:linear-gradient(135deg,#1a7040,#0d5530)">
+            <div class="peer-avatar">👩‍🎓</div>
+            <div>
+              <div class="peer-card-name">لولوة الشاعر</div>
+              <div class="peer-card-topic">أنواع ومجالات التقويم</div>
+            </div>
+          </div>
+          <div class="peer-card-body">
+            <div class="pros-label">الإيجابيات</div>
+            <ul class="pros-list">
+              <li>تفاعل إيجابي مع الزميلات</li>
+              <li>شرح سلس وسهل الاستيعاب</li>
+              <li>لغة جيدة وثابتة أثناء العرض</li>
+              <li>الانفتاح على الأسئلة والإجابة عنها</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="peer-card fade-up">
+          <div class="peer-card-head" style="background:linear-gradient(135deg,#6018a0,#400a70)">
+            <div class="peer-avatar">👩‍🎓</div>
+            <div>
+              <div class="peer-card-name">مها العتيبي</div>
+              <div class="peer-card-topic">إجراءات ونماذج التقويم</div>
+            </div>
+          </div>
+          <div class="peer-card-body">
+            <div class="pros-label">الإيجابيات</div>
+            <ul class="pros-list">
+              <li>توظيف الذكاء الاصطناعي في إنتاج الوسائط</li>
+              <li>تبسيط المحتوى الصعب أثناء الشرح</li>
+              <li>النقاش مع الزميلات وأخذ آرائهن</li>
+              <li>توضيح النقاط الصعبة بأساليب بسيطة</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="peer-card fade-up">
+          <div class="peer-card-head" style="background:linear-gradient(135deg,#a05c00,#7a4500)">
+            <div class="peer-avatar">👩‍🎓</div>
+            <div>
+              <div class="peer-card-name">حنان الجعيد وعبير الرشيد</div>
+              <div class="peer-card-topic">معايير تقويم مصادر التعلم الإلكترونية</div>
+            </div>
+          </div>
+          <div class="peer-card-body">
+            <div class="pros-label">الإيجابيات</div>
+            <ul class="pros-list">
+              <li>استخدام وسائل بصرية مناسبة</li>
+              <li>التمكن من المحتوى وعرضه ببساطة</li>
+              <li>خلق بيئة تفاعلية داخل العرض</li>
+              <li>شرائح منسقة وجذابة</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="peer-card fade-up">
+          <div class="peer-card-head" style="background:linear-gradient(135deg,#00529A,#003d75)">
+            <div class="peer-avatar">👩‍🎓</div>
+            <div>
+              <div class="peer-card-name">نادية زربطان</div>
+              <div class="peer-card-topic">اتجاهات حديثة في مجال تقويم مصادر التعلم</div>
+            </div>
+          </div>
+          <div class="peer-card-body">
+            <div class="pros-label">الإيجابيات</div>
+            <ul class="pros-list">
+              <li>توضيح الأفكار بالأمثلة</li>
+              <li>عرض المعلومات بترتيب منطقي</li>
+              <li>التواصل البصري مع الجمهور</li>
+              <li>لغة جسد متزنة ونبرة مُعبّرة</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="peer-card fade-up">
+          <div class="peer-card-head" style="background:linear-gradient(135deg,#00A8AB,#007a7d)">
+            <div class="peer-avatar">👩‍🎓</div>
+            <div>
+              <div class="peer-card-name">نورة الحربي</div>
+              <div class="peer-card-topic">مراحل الاستخدام الوظيفي لمصادر التعلم</div>
+            </div>
+          </div>
+          <div class="peer-card-body">
+            <div class="pros-label">الإيجابيات</div>
+            <ul class="pros-list">
+              <li>تسلسل منطقي في تقديم المحتوى</li>
+              <li>شرح سلس وسهل الاستيعاب</li>
+              <li>استخدام وسائل بصرية مناسبة</li>
+              <li>الانفتاح على الأسئلة والإجابة عنها</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="peer-card fade-up">
+          <div class="peer-card-head" style="background:linear-gradient(135deg,#a0184a,#780f36)">
+            <div class="peer-avatar">👩‍🎓</div>
+            <div>
+              <div class="peer-card-name">مريم زربطان وموضي السبيعي</div>
+              <div class="peer-card-topic">مستودعات التعلم الرقمية</div>
+            </div>
+          </div>
+          <div class="peer-card-body">
+            <div class="pros-label">الإيجابيات</div>
+            <ul class="pros-list">
+              <li>التمكن من المحتوى وعرضه ببساطة</li>
+              <li>خلق بيئة تفاعلية داخل العرض</li>
+              <li>إلمام جيد بالموضوع المقدَّم</li>
+              <li>تفاعل إيجابي مع الزميلات</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="peer-card fade-up">
+          <div class="peer-card-head" style="background:linear-gradient(135deg,#c9a832,#9a7d20)">
+            <div class="peer-avatar">👩‍🎓</div>
+            <div>
+              <div class="peer-card-name">فوزية الحربي</div>
+              <div class="peer-card-topic">نظرية نشر الابتكار</div>
+            </div>
+          </div>
+          <div class="peer-card-body">
+            <div class="pros-label">الإيجابيات</div>
+            <ul class="pros-list">
+              <li>توظيف الذكاء الاصطناعي في إنتاج الوسائط</li>
+              <li>لغة جسد متزنة ونبرة مُعبّرة</li>
+              <li>توضيح الأفكار بالأمثلة</li>
+              <li>نبرة صوت واضحة ومسموعة</li>
+            </ul>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+</main>
+
+
+<!-- ════════════════════ PAGE 5 — FINAL ════════════════════ -->
+<main id="page-final" class="page">
+  <section class="page-hero">
+    <div class="page-hero-inner">
+      <div class="page-hero-badge">🏆 الصفحة الخامسة</div>
+      <h1>المشروع النهائي</h1>
+      <p>المشروع النهائي الشامل لمقرر تقويم مصادر التعلم</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container">
+      <div class="empty-state fade-up">
+        <div class="empty-state-icon">🏆</div>
+        <h3>قريباً</h3>
+        <p>سيتم رفع المشروع النهائي فور اكتماله</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+
+<!-- ════════════ FOOTER ════════════ -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div style="display:flex;align-items:center;gap:12px">
+      <div class="footer-logo-wrap">
+        <img src="https://iconape.com/wp-content/png_logo_vector/qassim-university-logo.png"
+             alt="جامعة القصيم"
+             onerror="this.parentElement.innerHTML='<b style=\'color:#00529A\'>QU</b>'">
+      </div>
+      <div>
+        <div style="font-size:0.82rem;font-weight:700;color:var(--primary)">جامعة القصيم</div>
+        <div style="font-size:0.7rem;color:var(--text-muted)">كلية التربية · تقنيات التعليم</div>
+      </div>
+    </div>
+    <div>
+      <div class="footer-text">مقرر تقويم مصادر التعلم · إشراف: أ.د فوزية عبدالله المدهوني<br>إعداد: رفال محمد الخضر</div>
+      <div class="footer-copy">© 1446 هـ · جميع الحقوق محفوظة</div>
+    </div>
+  </div>
+</footer>
+
+
+<!-- ════════════ SCRIPTS ════════════ -->
+<script>
+  const root = document.documentElement;
+  let theme = localStorage.getItem('theme') ||
+    (matchMedia('(prefers-color-scheme:dark)').matches ? 'dark' : 'light');
+  applyTheme(theme);
+  document.getElementById('themeBtn').addEventListener('click', () => {
+    theme = theme === 'dark' ? 'light' : 'dark';
+    applyTheme(theme); localStorage.setItem('theme', theme);
+  });
+  function applyTheme(t) {
+    root.setAttribute('data-theme', t);
+    document.getElementById('themeBtn').innerHTML = t === 'dark'
+      ? '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>'
+      : '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+  }
+
+  const menuBtn   = document.getElementById('menuBtn');
+  const mobileNav = document.getElementById('mobileNav');
+  menuBtn.addEventListener('click', () => mobileNav.classList.toggle('open'));
+  function closeMobile() { mobileNav.classList.remove('open'); }
+
+  const pages = ['home','tasks','pres','peer','final'];
+  function showPage(id) {
+    pages.forEach(p => {
+      document.getElementById('page-' + p).classList.toggle('active', p === id);
+      const nl = document.getElementById('nl-' + p);
+      if (nl) nl.classList.toggle('active', p === id);
+    });
+    window.scrollTo({ top:0, behavior:'smooth' });
+    closeMobile();
+    setTimeout(() => {
+      document.querySelectorAll('#page-' + id + ' .fade-up').forEach((el,i) => {
+        setTimeout(() => el.classList.add('in'), i * 80);
+      });
+    }, 50);
+  }
+
+  document.querySelectorAll('#page-home .fade-up').forEach((el,i) => {
+    setTimeout(() => el.classList.add('in'), 200 + i * 100);
+  });
+
+  if ('IntersectionObserver' in window) {
+    const obs = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); });
+    }, { threshold:0.1, rootMargin:'0px 0px -30px 0px' });
+    document.querySelectorAll('.fade-up').forEach(el => obs.observe(el));
+  }
+</script>
+</body>
+</html>
